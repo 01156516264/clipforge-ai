@@ -1,0 +1,20 @@
+services:
+  clipforge:
+    build: .
+    container_name: clipforge-ai
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4180
+    ports:
+      - "4180:4180"
+    volumes:
+      - ./data:/app/data
+      - ./media:/app/media
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:4180/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

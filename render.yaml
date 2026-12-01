@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: autoclips-clone
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_EMAIL
+        value: admin@autoclips.local
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: APP_URL
+        value: https://a7med.l.cd
